@@ -19,11 +19,11 @@
 <header><a class="brand" href="index.html" style="color:inherit;text-decoration:none"><img src="logo-maison-de-cuir.png" alt="Logo Maison de Cuir Tech"><span>MAISON DE CUIR TECH</span></a><nav><a href="index.html">Accueil</a><a href="#produits">Produits</a><a href="#contact">Contact</a></nav></header>
 <section class="hero"><h1>Notre boutique</h1><p>Découvrez notre collection. Choisissez votre article et contactez-nous pour confirmer la disponibilité et organiser votre livraison en Haïti.</p></section>
 <main class="wrap" id="produits"><h2>Nos produits</h2><p class="intro">Des articles choisis avec passion — prix en gourdes haïtiennes (HTG).</p><div class="grid">
-<article class="card"><div class="visual"><span>SAC À MAIN</span></div><h3>Sac à main</h3><p class="price">2 000 HTG</p><button class="buy" type="button" onclick="ajouterAuPanier('Sac à main', 2000)">Ajouter au panier</button></article>
-<article class="card"><div class="visual"><span>SAC D'ÉCOLE</span></div><h3>Sac d'école</h3><p class="price">3 000 HTG</p><button class="buy" type="button" onclick="ajouterAuPanier('Sac d’école', 3000)">Ajouter au panier</button></article>
-<article class="card"><div class="visual"><span>TROUSSE</span></div><h3>Trousse</h3><p class="price">1 250 HTG</p><button class="buy" type="button" onclick="ajouterAuPanier('Trousse', 1250)">Ajouter au panier</button></article>
-<article class="card"><div class="visual"><span>SANDALES EN CUIR</span></div><h3>Sandales en cuir</h3><p class="price">2 000 HTG</p><button class="buy" type="button" onclick="ajouterAuPanier('Sandales en cuir', 2000)">Ajouter au panier</button></article>
-<article class="card"><div class="visual"><span>CEINTURE</span></div><h3>Ceinture</h3><p class="price">1 000 HTG</p><button class="buy" type="button" onclick="ajouterAuPanier('Ceinture', 1000)">Ajouter au panier</button></article>
+<article class="card"><div class="visual"><span>SAC À MAIN</span></div><h3>Sac à main</h3><p class="price">2 000 HTG</p><button class="buy" type="button" onclick="ajouterAuPanier('Sac à main', 2000, '07bac2d5-b990-46eb-bff1-2ef3f0009976')">Ajouter au panier</button></article>
+<article class="card"><div class="visual"><span>SAC D'ÉCOLE</span></div><h3>Sac d'école</h3><p class="price">3 000 HTG</p><button class="buy" type="button" onclick="ajouterAuPanier('Sac d’école', 3000, '7d24da7f-ee0f-4170-8670-2d111fb4dec1')">Ajouter au panier</button></article>
+<article class="card"><div class="visual"><span>TROUSSE</span></div><h3>Trousse</h3><p class="price">1 250 HTG</p><button class="buy" type="button" onclick="ajouterAuPanier('Trousse', 1250, '4afb4e8a-d8ef-4801-b415-808f8608b935')">Ajouter au panier</button></article>
+<article class="card"><div class="visual"><span>SANDALES EN CUIR</span></div><h3>Sandales en cuir</h3><p class="price">2 000 HTG</p><button class="buy" type="button" onclick="ajouterAuPanier('Sandales en cuir', 2000, '55643efb-70fb-4ea5-a7ac-bbeeca22bb65')">Ajouter au panier</button></article>
+<article class="card"><div class="visual"><span>CEINTURE</span></div><h3>Ceinture</h3><p class="price">1 000 HTG</p><button class="buy" type="button" onclick="ajouterAuPanier('Ceinture', 1000, '9a6a367c-7e46-4d7d-9551-ff41790d0e73')">Ajouter au panier</button></article>
 </div><p class="note">Les visuels ci-dessus sont provisoires. Nous remplacerons ces emplacements par les photos réelles de tes articles dès qu'elles seront disponibles.</p></main>
   <section id="panier" style="padding:30px 7%;background:#fff">
   <h2>Mon panier</h2>
@@ -37,7 +37,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
   <script>
-async function inscrireClient() {
+async function ajouterAuPanier(nom, prix, productId) {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   const message = document.getElementById("messageConnexion");
@@ -95,12 +95,12 @@ async function ajouterAuPanier(nom, prix) {
   const article = panier.find(p => p.nom === nom);
 
   if (article) {
-    article.quantite++;
-  } else {
-    panier.push({ nom: nom, prix: prix, quantite: 1 });
-  }
+  article.quantite++;
+} else {
+  panier.push({ nom: nom, prix: prix, quantite: 1, product_id: productId });
+}
 
-  afficherPanier();
+afficherPanier();
 }
 
 function afficherPanier() {
