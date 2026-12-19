@@ -19,11 +19,11 @@
 <header><a class="brand" href="index.html" style="color:inherit;text-decoration:none"><img src="logo-maison-de-cuir.png" alt="Logo Maison de Cuir Tech"><span>MAISON DE CUIR TECH</span></a><nav><a href="index.html">Accueil</a><a href="#produits">Produits</a><a href="#contact">Contact</a></nav></header>
 <section class="hero"><h1>Notre boutique</h1><p>Découvrez notre collection. Choisissez votre article et contactez-nous pour confirmer la disponibilité et organiser votre livraison en Haïti.</p></section>
 <main class="wrap" id="produits"><h2>Nos produits</h2><p class="intro">Des articles choisis avec passion — prix en gourdes haïtiennes (HTG).</p><div class="grid">
-<article class="card"><div class="visual"><span>SAC À MAIN</span></div><h3>Sac à main</h3><p class="price">2 000 HTG</p><a class="buy" href="#"?text=Bonjour%20Maison%20de%20Cuir%20Tech%2C%20je%20souhaite%20commander%20un%20sac%20%C3%A0%20main%20%C3%A0%202000%20HTG.">Ajouter au panier</a></article>
-<article class="card"><div class="visual"><span>SAC D'ÉCOLE</span></div><h3>Sac d'école</h3><p class="price">3 000 HTG</p><a class="buy" href="#"?text=Bonjour%20Maison%20de%20Cuir%20Tech%2C%20je%20souhaite%20commander%20un%20sac%20d%27%C3%A9cole%20%C3%A0%203000%20HTG.">Ajouter au panier</a></article>
-<article class="card"><div class="visual"><span>TROUSSE</span></div><h3>Trousse</h3><p class="price">1 250 HTG</p><a class="buy" href="#"?text=Bonjour%20Maison%20de%20Cuir%20Tech%2C%20je%20souhaite%20commander%20une%20trousse%20%C3%A0%201250%20HTG.">Ajouter au panier</a></article>
-<article class="card"><div class="visual"><span>SANDALES EN CUIR</span></div><h3>Sandales en cuir</h3><p class="price">2 000 HTG</p><a class="buy" href="#"?text=Bonjour%20Maison%20de%20Cuir%20Tech%2C%20je%20souhaite%20commander%20des%20sandales%20en%20cuir%20%C3%A0%202000%20HTG.">Ajouter au panier</a></article>
-<article class="card"><div class="visual"><span>CEINTURE</span></div><h3>Ceinture</h3><p class="price">1 000 HTG</p><a class="buy" href="#"?text=Bonjour%20Maison%20de%20Cuir%20Tech%2C%20je%20souhaite%20commander%20une%20ceinture%20%C3%A0%201000%20HTG.">Ajouter au panier</a></article>
+<article class="card"><div class="visual"><span>SAC À MAIN</span></div><h3>Sac à main</h3><p class="price">2 000 HTG</p><button class="buy" type="button" onclick="ajouterAuPanier('Sac à main', 2000)">Ajouter au panier</button></article>
+<article class="card"><div class="visual"><span>SAC D'ÉCOLE</span></div><h3>Sac d'école</h3><p class="price">3 000 HTG</p><button class="buy" type="button" onclick="ajouterAuPanier('Sac d’école', 3000)">Ajouter au panier</button></article>
+<article class="card"><div class="visual"><span>TROUSSE</span></div><h3>Trousse</h3><p class="price">1 250 HTG</p><button class="buy" type="button" onclick="ajouterAuPanier('Trousse', 1250)">Ajouter au panier</button></article>
+<article class="card"><div class="visual"><span>SANDALES EN CUIR</span></div><h3>Sandales en cuir</h3><p class="price">2 000 HTG</p><button class="buy" type="button" onclick="ajouterAuPanier('Sandales en cuir', 2000)">Ajouter au panier</button></article>
+<article class="card"><div class="visual"><span>CEINTURE</span></div><h3>Ceinture</h3><p class="price">1 000 HTG</p><button class="buy" type="button" onclick="ajouterAuPanier('Ceinture', 1000)">Ajouter au panier</button></article>
 </div><p class="note">Les visuels ci-dessus sont provisoires. Nous remplacerons ces emplacements par les photos réelles de tes articles dès qu'elles seront disponibles.</p></main>
   <section id="panier" style="padding:30px 7%;background:#fff">
   <h2>Mon panier</h2>
@@ -79,7 +79,57 @@ async function connecterClient() {
 
   message.textContent = "Connexion réussie ! Bienvenue chez Maison de Cuir Tech.";
 }
-  </script>
+  
+let panier = [];
 
+async function ajouterAuPanier(nom, prix) {
+  const { data } = await window.supabaseClient.auth.getSession();
+
+  if (!data.session) {
+    document.getElementById("messageConnexion").textContent =
+      "Connectez-vous avant d'ajouter un article au panier.";
+    document.getElementById("connexion").scrollIntoView();
+    return;
+  }
+
+  const article = panier.find(p => p.nom === nom);
+
+  if (article) {
+    article.quantite++;
+  } else {
+    panier.push({ nom: nom, prix: prix, quantite: 1 });
+  }
+
+  afficherPanier();
+}
+
+function afficherPanier() {
+  const zone = document.getElementById("articlesPanier");
+  const totalZone = document.getElementById("totalPanier");
+
+  let total = 0;
+
+  zone.innerHTML = "";
+
+  panier.forEach(article => {
+    total += article.prix * article.quantite;
+
+    zone.innerHTML += `
+      <p>${article.nom} — ${article.quantite} × ${article.prix} HTG</p>
+    `;
+  });
+
+  if (panier.length === 0) {
+    zone.textContent = "Aucun article ajouté.";
+  }
+
+  totalZone.textContent = total.toLocaleString("fr-FR");
+}
+
+function passerCommande() {
+  document.getElementById("messagePanier").textContent =
+    "Ton panier est prêt. Nous allons maintenant préparer la validation de ta commande.";
+}
+</script>
 </body>
 </html>
