@@ -27,6 +27,15 @@
 </div><p class="note">Les visuels ci-dessus sont provisoires. Nous remplacerons ces emplacements par les photos réelles de tes articles dès qu'elles seront disponibles.</p></main>
   <section id="panier" style="padding:30px 7%;background:#fff">
   <h2>Mon panier</h2>
+    <div style="margin:15px 0">
+  <h3>Informations de livraison</h3>
+
+  <input id="nomClient" type="text" placeholder="Nom complet" required>
+
+  <input id="telephoneClient" type="tel" placeholder="Numéro de téléphone" required>
+
+  <textarea id="adresseClient" placeholder="Adresse complète de livraison" required></textarea>
+    </div>
   <div id="articlesPanier">Aucun article ajouté.</div>
   <p><strong>Total : <span id="totalPanier">0</span> HTG</strong></p>
   <button onclick="passerCommande()">Passer ma commande</button>
@@ -82,7 +91,7 @@ async function connecterClient() {
   
 let panier = [];
 
-async function ajouterAuPanier(nom, prix) {
+async function ajouterAuPanier(nom, prix, productId) {
   const { data } = await window.supabaseClient.auth.getSession();
 
   if (!data.session) {
