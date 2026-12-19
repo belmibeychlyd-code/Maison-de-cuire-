@@ -148,10 +148,61 @@ function afficherPanier() {
   totalZone.textContent = total.toLocaleString("fr-FR");
 }
 
-function passerCommande() {
-  document.getElementById("messagePanier").textContent =
-    "Ton panier est prêt. Nous allons maintenant préparer la validation de ta commande.";
-}
+async function passerCommande() {
+  const message = document.getElementById("messagePanier");
+
+  const { data: sessionData } =
+    await window.supabaseClient.auth.getSession();
+
+  if (!sessionData.session) {
+    message.textContent = "Connectez-vous avant de commander.";
+    return;
+  }
+
+  if (panier.length === 0) {
+    message.textContent = "Votre panier est vide.";
+    return;
+  }
+
+  const nom = document.getElementById("nomClient").value.trim();
+  const telephone = document.getElementById("telephoneClient").value.trim();
+  const adresse = document.getElementById("adresseClient").value.trim();
+  const paiement = document.getElementById("modePaiement").value;
+  const reference = document.getElementById("referencePaiement").value.trim();
+
+  if (!nom || !telephone || !adresse || !paiement || !reference) {
+    message.textContent = "Veuillez remplir toutes les informations.";
+    return;
+  }
+
+  const articles = panier.map(article => ({
+    product_id: article.product_id,
+    quantity: article.quantite
+  }));
+
+  const { data, error } = await window.supabaseClient.rpc(
+    "create_customer_order",
+    {
+      customer_name: nom,
+      phone: telephone,
+      address: adresse,
+      p_items: articles,
+      payment_method: paiement,
+      payment_reference: reference
+    }
+  );
+
+  if (error) {
+    message.textContent = "Erreur : " + error.message;
+    return;
+  }
+
+  message.textContent =
+    "Commande enregistrée ! Paiement en attente de vérification.";
+
+  panier = [];
+  afficherPanier();
+      }
 </script>
 </body>
 </html>
