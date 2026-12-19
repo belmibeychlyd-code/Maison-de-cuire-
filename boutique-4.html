@@ -33,8 +33,20 @@
   <input id="nomClient" type="text" placeholder="Nom complet" required>
 
   <input id="telephoneClient" type="tel" placeholder="Numéro de téléphone" required>
+<textarea id="adresseClient" placeholder="Adresse complète de livraison" required></textarea>
+  <label for="modePaiement">Mode de paiement</label>
 
-  <textarea id="adresseClient" placeholder="Adresse complète de livraison" required></textarea>
+<select id="modePaiement" required>
+  <option value="">Choisissez un mode de paiement</option>
+  <option value="MonCash">MonCash</option>
+  <option value="NatCash">NatCash</option>
+  <option value="Virement UNIBANK">Virement UNIBANK</option>
+</select>
+
+<input id="referencePaiement" type="text"
+placeholder="Référence de transaction" required>
+
+<p>Votre paiement sera vérifié par l'Administratrice.</p>
     </div>
   <div id="articlesPanier">Aucun article ajouté.</div>
   <p><strong>Total : <span id="totalPanier">0</span> HTG</strong></p>
@@ -46,7 +58,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
   <script>
-async function ajouterAuPanier(nom, prix, productId) {
+
+async function inscrireClient() {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   const message = document.getElementById("messageConnexion");
