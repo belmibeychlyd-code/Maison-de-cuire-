@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion - Maison de Cuir Tech</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #24130d;
+      color: #f7f0e6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .cadre {
+      background: #f7f0e6;
+      color: #24130d;
+      width: 100%;
+      max-width: 430px;
+      padding: 30px 24px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 8px 30px #0005;
+    }
+    h1 { color: #8a571f; font-size: 25px; }
+    p { line-height: 1.5; }
+    input {
+      width: 100%;
+      padding: 14px;
+      margin: 9px 0;
+      border: 1px solid #c99a32;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button, .entrer {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 8px;
+      background: #bd8738;
+      color: #24130d;
+      font-weight: bold;
+      font-size: 16px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .entrer {
+      background: #24130d;
+      color: #f7f0e6;
+    }
+    #messageConnexion { margin-top: 15px; }
+  </style>
+</head>
+<body>
+
+<div class="cadre">
+  <h1>MAISON DE CUIR TECH</h1>
+  <p>Bienvenue ! Connectez-vous ou créez votre compte pour accéder à notre boutique.</p>
+
+  <input id="email" type="email" placeholder="Votre adresse e-mail">
+  <input id="password" type="password" placeholder="Votre mot de passe">
+
+  <button type="button" onclick="inscrireClient()">Créer mon compte</button>
+  <button type="button" onclick="connecterClient()">Se connecter</button>
+
+  <p id="messageConnexion"></p>
+
+  <a id="boutonBoutique" class="entrer"
+     href="boutique-4.html" hidden>
+    Entrer dans la boutique
+  </a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+const message = document.getElementById("messageConnexion");
+const boutonBoutique = document.getElementById("boutonBoutique");
+
+function afficherBoutique() {
+  boutonBoutique.hidden = false;
+}
+
+async function inscrireClient() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || password.length < 6) {
+    message.textContent = "Entrez un e-mail valide et un mot de passe d'au moins 6 caractères.";
+    return;
+  }
+
+  const { data, error } =
+    await window.supabaseClient.auth.signUp({ email, password });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  if (data.session) {
+    message.textContent = "Compte créé avec succès !";
+    afficherBoutique();
+  } else {
+    message.textContent = "Compte créé. Vérifiez votre e-mail, puis connectez-vous.";
+  }
+}
+
+async function connecterClient() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { data, error } =
+    await window.supabaseClient.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = "Connexion réussie !";
+  afficherBoutique();
+}
+
+async function verifierConnexion() {
+  const { data, error } =
+    await window.supabaseClient.auth.getSession();
+
+  if (!error && data.session) {
+    afficherBoutique();
+  }
+}
+
+verifierConnexion();
+</script>
+
+</body>
+</html>
